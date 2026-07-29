@@ -109,7 +109,7 @@ bitmap get_powerup_bitmap(powerups kind)
 	case MULTI_BALL:
 		return bitmap_named("dropped_multi_ball");
 	case SCORE_MULTIPLY:
-		if (game_data.score_multiplier < 5) return bitmap_named("dropped_multiplier_" + to_string(game_data.score_multiplier+1));
+		if (game_data.score_multiplier < 5) return bitmap_named("dropped_multiplier_" + std::to_string(game_data.score_multiplier+1));
 		else return bitmap_named("dropped_multiplier_5"); //prevent missing bitmap errors
 		
 	default:
@@ -146,7 +146,7 @@ void update_scores()
     // update all rows and write new scoreboard to file
     for (int i = 0; i < 10; i++)
     {
-        json_set_object(game_data.scores, "row" + to_string(i), game_data.score_rows[i]);
+        json_set_object(game_data.scores, "row" + std::to_string(i), game_data.score_rows[i]);
     }
     json_to_file(game_data.scores, "scores.json");
 }
@@ -227,9 +227,9 @@ void end_game(bool successful)
         }
         for (int i = 0; i <= 9; i++) { // draw scoreboard rows
             fill_rectangle(COLOR_GRAY, 220, 70 + 45 * i, 360, 40);
-            draw_text(to_string(i + 1) + ".", COLOR_WHITE, font_named("default"), 18, 230, 80 + 45 * i); // draw row number
+            draw_text(std::to_string(i + 1) + ".", COLOR_WHITE, font_named("default"), 18, 230, 80 + 45 * i); // draw row number
             draw_text(json_read_string(game_data.score_rows[i], "initials"), COLOR_WHITE, font_named("default"), 18, 260, 80 + 45 * i); // draw initials
-            draw_text("score: " + to_string(json_read_number_as_int(game_data.score_rows[i], "score")), COLOR_WHITE, font_named("default"), 18, 370, 80 + 45 * i); // draw score
+            draw_text("score: " + std::to_string(json_read_number_as_int(game_data.score_rows[i], "score")), COLOR_WHITE, font_named("default"), 18, 370, 80 + 45 * i); // draw score
         }
         //code to handle inputs on this screen is in main()
         draw_text("Press start to play again", COLOR_BLACK, font_named("default"), 18, 275, 530);
@@ -296,7 +296,7 @@ void draw_blocks()
         {
 			if (game_data.score_multiplier < 5)
 			{
-				game_data.blocks[i].powerup_bitmap = ("block_multiplier_" + to_string(game_data.score_multiplier + 1)); 
+				game_data.blocks[i].powerup_bitmap = ("block_multiplier_" + std::to_string(game_data.score_multiplier + 1)); 
 			}
 			else
 			{
@@ -819,15 +819,15 @@ void draw_game()
 
     draw_bitmap("paddle", game_data.paddle_x, PADDLE_Y); // Draw paddle
 
-    draw_text("SCORE:" + to_string(game_data.score), COLOR_WHITE, font_named("default"), 35, 20, 20); // Draw score
+    draw_text("SCORE:" + std::to_string(game_data.score), COLOR_WHITE, font_named("default"), 35, 20, 20); // Draw score
 
 	if (game_data.score_multiplier > 1) //Draw multiplier guage
 	{
 		//Draw multiplier background, the gauge is moved 20px to the right for every power of 10 that the score has so that the score number and multiplier gauge never overlap
-		draw_bitmap("gauge_empty_" + to_string(game_data.score_multiplier), 170 + (20*floor(log10(game_data.score))), 24, option_scale_bmp(1,1));
+		draw_bitmap("gauge_empty_" + std::to_string(game_data.score_multiplier), 170 + (20*floor(log10(game_data.score))), 24, option_scale_bmp(1,1));
 		
 		//Draw multiplier foreground
-		bitmap filled_bitmap = bitmap_named("gauge_full_" + to_string(game_data.score_multiplier)); //Get bitmap with appropriate number
+		bitmap filled_bitmap = bitmap_named("gauge_full_" + std::to_string(game_data.score_multiplier)); //Get bitmap with appropriate number
 		rectangle bitmap_part = bitmap_bounding_rectangle(filled_bitmap); //Create bounding rectange for displaying part of the sprite's height
 		bitmap_part.height = bitmap_height(filled_bitmap) * game_data.multiplierTimer/10.0; //Shrink foreground as the timer goes down
 		bitmap_part.y = bitmap_height(filled_bitmap) - bitmap_part.height; //Move foreground down to line up with background
@@ -847,7 +847,7 @@ int main()
     game_data.scores = json_from_file("scores.json");
     for (int i = 0; i < 10; i++)
     {
-        game_data.score_rows[i] = json_read_object(game_data.scores, "row" + to_string(i));
+        game_data.score_rows[i] = json_read_object(game_data.scores, "row" + std::to_string(i));
     }
 
     bool game_closed = false;
