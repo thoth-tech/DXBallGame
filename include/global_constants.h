@@ -1,6 +1,6 @@
 #pragma once
 
-#include "splashkit/splashkit.h"
+#include <splashkit.h>
 
 constexpr int BLOCKS_IN_LEVEL_1 = 32;
 constexpr int BLOCKS_IN_LEVEL_2 = 35;
