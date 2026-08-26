@@ -85,7 +85,7 @@ void end_game(bool successful) {
             fill_triangle(COLOR_BLACK, 414, 165, 404, 175, 424, 175);
             fill_triangle(COLOR_BLACK, 414, 240, 404, 230, 424, 230);
         }
-        draw_text("Press 1 to submit", COLOR_BLACK, font_named("default"), 30, 260, 280);
+        draw_text("Press B1 to submit", COLOR_BLACK, font_named("default"), 30, 260, 280);
 
         // Handle initials entry
         if (key_typed(UP)) {
@@ -135,6 +135,6 @@ void end_game(bool successful) {
             draw_text("score: " + score, COLOR_WHITE, font_named("default"), 18, 370, 80 + 45 * i);
         }
         draw_text("Press start to play again", COLOR_BLACK, font_named("default"), 18, 275, 530);
-        draw_text("Press 2 to exit", COLOR_BLACK, font_named("default"), 18, 275, 550);
+        draw_text("Press B2 to exit", COLOR_BLACK, font_named("default"), 18, 275, 550);
     }
 }
