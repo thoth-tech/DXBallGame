@@ -34,9 +34,9 @@ void draw_game() {
         draw_bitmap("ball", ball.x, ball.y);
     }
 
-    // Draw the "Press 1 to start" text if the ball is held
+    // Draw the "Press B1 to start" text if the ball is held
     if (game_data.ball_is_held) {
-        draw_text("Press 1 to start", COLOR_WHITE, font_named("default"), 35, 230, (screen_height() / 2) + 50);
+        draw_text("Press B1 to start", COLOR_WHITE, font_named("default"), 35, 230, (screen_height() / 2) + 50);
     }
 
     // Draw the power-up drops
